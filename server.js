@@ -5,7 +5,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 3000;
 
-// Бизнес-логика находится на сервере
+// Р‘РёР·РЅРµСЃ-Р»РѕРіРёРєР° РЅР°С…РѕРґРёС‚СЃСЏ РЅР° СЃРµСЂРІРµСЂРµ
 function getHelloMessage() {
     return {
         message: 'Hello from Node.js server!',
@@ -15,7 +15,7 @@ function getHelloMessage() {
 
 const server = http.createServer((req, res) => {
 
-    // Главная страница
+    // Р“Р»Р°РІРЅР°СЏ СЃС‚СЂР°РЅРёС†Р°
     if (req.method === 'GET' && req.url === '/') {
         res.writeHead(200, {
             'Content-Type': 'text/html; charset=utf-8'
@@ -28,7 +28,7 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    // API сервера
+    // API СЃРµСЂРІРµСЂР°
     if (req.method === 'GET' && req.url === '/api/hello') {
         const result = getHelloMessage();
 
@@ -40,7 +40,7 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    // Неизвестный адрес
+    // РќРµРёР·РІРµСЃС‚РЅС‹Р№ Р°РґСЂРµСЃ
     res.writeHead(404);
     res.end('Not Found');
 });
